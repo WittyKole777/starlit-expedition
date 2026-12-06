@@ -50,6 +50,7 @@ func _initialize() -> void:
 	_test_replace_net_power()
 	_test_save_roundtrip()
 	_test_event_bypass()
+	_test_p0_closure()
 	_test_ascension_absent()
 
 	print("=== 通过 %d / %d，失败 %d ===" % [checks - failures, checks, failures])
@@ -279,6 +280,89 @@ func _test_event_bypass() -> void:
 	_check(bool(r.get("ok", false)), "绕行选项可结算", str(r))
 	_check(int(s["resources"]["alloy"]) > before, "绕行发放合金", str(s["resources"]["alloy"]))
 	_check(s["event_state"]["active_event"] == null, "事件已清除")
+
+
+func _test_p0_closure() -> void:
+	# P0 六步闭环：在线产出 → 离线领取 → 改装变强 → 节点推进 → Boss → 解锁 Z2 且产出更高。
+	# 资源按测试存档口径给足，只验证「机制闭环」；经济节奏由离线用例与数值回归单独锁定。
+	var zone := ZoneSvc.new(cfg, prod)
+	var s := _base_state()
+	s["resources"] = {"alloy": 0, "energy": 0, "data": 0, "stardust": 0}
+	var t := int(s["created_at_ms"])
+
+	var r1: Dictionary = prod.rates_per_min(s, "Z1", "Z1N1", "ONLINE")
+	_check(float(r1["alloy"]) > 0.0 and float(r1["energy"]) > 0.0 and float(r1["data"]) > 0.0,
+			"闭环① Z1N1 三资源均有在线产出", str(r1))
+
+	# ② 离线 8h：65% 效率，合金 50/min × 0.65 × 480min = 15600。
+	t += 8 * 3600 * 1000
+	var plan: Dictionary = offline.settle(s, t)
+	var pend: Variant = plan.get("pending", null)
+	_check(pend != null, "闭环② 生成离线结算单")
+	if pend != null:
+		s["pending_settlement"] = pend
+		s["last_settled_at_ms"] = int(plan["next_last_settled_at_ms"])
+		var c: Dictionary = offline.claim(s, str(pend["settlement_id"]))
+		_check(bool(c.get("ok", false)) and not bool(c.get("already_claimed", true)),
+				"闭环② 离线收益领取成功", str(c))
+		_check(int(s["resources"]["alloy"]) == 15600, "闭环② 离线 8h 合金 15600",
+				str(s["resources"]["alloy"]))
+
+	# ③ 改装：给足测试资源后升级，验证战力提升且不越电力红线。
+	s["resources"] = {"alloy": 50000000, "energy": 20000000, "data": 10000000, "stardust": 0}
+	var cp_before := float(ship.derived(s)["cp"])
+	var guard := 0
+	while float(ship.derived(s)["cp"]) < 420.0 and guard < 300:
+		guard += 1
+		if ship.reactor_output(s) - loadout.final_power_total(s) < 8:
+			loadout.reactor_upgrade(s)
+		for stype in ["WEAPON", "SHIELD", "CORE", "ENGINE"]:
+			for sl in s["slots"]:
+				if str(sl["slot_type"]) != stype:
+					continue
+				var iid := str(sl.get("module_instance_id", ""))
+				if iid == "":
+					continue
+				loadout.upgrade(s, iid)
+	var cp_after := float(ship.derived(s)["cp"])
+	_check(cp_after > cp_before, "闭环③ 改装提升战力", "%.1f -> %.1f" % [cp_before, cp_after])
+	_check(cp_after >= 420.0, "闭环③ 战力达到 Z1 Boss 门槛", "%.1f" % cp_after)
+	_check(loadout.final_power_total(s) <= ship.reactor_output(s), "闭环③ 总功耗不超过反应堆",
+			"%d/%d" % [loadout.final_power_total(s), ship.reactor_output(s)])
+
+	# 节点推进：先清剿起点 Z1N1，再逐个「扫描 → 选中 → 挂机清剿」。
+	var first_clear: Dictionary = zone.try_clear_node(s)
+	_check(bool(first_clear.get("cleared", false)), "闭环④ 通关起点 Z1N1", str(first_clear))
+	for nid in ["Z1N2", "Z1N3"]:
+		var sc: Dictionary = zone.scan(s, nid)
+		_check(bool(sc.get("ok", false)), "闭环④ 扫描 %s" % nid, str(sc))
+		var sel: Dictionary = zone.select_node(s, nid)
+		_check(bool(sel.get("ok", false)), "闭环④ 选中 %s" % nid, str(sel))
+		var cl: Dictionary = zone.try_clear_node(s)
+		_check(bool(cl.get("cleared", false)), "闭环④ 清剿 %s" % nid, str(cl))
+
+	# Boss：先扫描 Boss 节点，再在线主动挑战。
+	var sb: Dictionary = zone.scan(s, "Z1N4")
+	_check(bool(sb.get("ok", false)), "闭环⑤ 扫描 Boss 节点", str(sb))
+	var boss_win := false
+	for _i in range(30):
+		var br: Dictionary = zone.challenge_boss(s, rng)
+		if bool(br.get("win", false)):
+			boss_win = true
+			break
+	_check(boss_win, "闭环⑤ Z1 Boss 挑战成功")
+
+	# 跃迁解锁 Z2：同事务扣数据/能源、切换星区，Z2N1 产出高于 Z1N1。
+	var before_data := int(s["resources"]["data"])
+	var before_energy := int(s["resources"]["energy"])
+	var un: Dictionary = zone.unlock_zone(s, "Z2")
+	_check(bool(un.get("ok", false)), "闭环⑥ 解锁 Z2", str(un))
+	_check(int(s["resources"]["data"]) == before_data - 50, "闭环⑥ 扣除数据 50", str(s["resources"]["data"]))
+	_check(int(s["resources"]["energy"]) == before_energy - 90, "闭环⑥ 扣除能源 90", str(s["resources"]["energy"]))
+	_check(str(s["zone_progress"]["current_zone"]) == "Z2", "闭环⑥ 当前星区切换到 Z2")
+	var r2: Dictionary = prod.rates_per_min(s, "Z2", "Z2N1", "ONLINE")
+	_check(float(r2["alloy"]) > float(r1["alloy"]), "闭环⑥ Z2 产出高于 Z1",
+			"%.1f vs %.1f" % [float(r2["alloy"]), float(r1["alloy"])])
 
 
 func _test_ascension_absent() -> void:
