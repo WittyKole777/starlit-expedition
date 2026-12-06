@@ -1,0 +1,11 @@
+{
+  "_comment": "埋点上报通道配置。endpoint_url 留空 = 不上报、仅本地 JSONL（MVP 默认，符合无服务器红线）；填入采集地址后且玩家同意隐私才会启用上报。",
+  "endpoint_url": "",
+  "batch_size": 20,
+  "flush_interval_sec": 30,
+  "outbox_max": 500,
+  "outbox_ttl_ms": 86400000,
+  "retry_max": 3,
+  "retry_base_ms": 1000,
+  "request_timeout_sec": 10
+}

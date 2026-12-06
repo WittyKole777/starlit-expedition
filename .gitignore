@@ -1,0 +1,8 @@
+# Godot 导入缓存
+**/.godot/
+# CI 下载的本地 Godot 二进制
+.godot-bin/
+# 生成产物（由 CI 归档）
+game/tools/regression_report.csv
+# 系统
+.DS_Store

@@ -1,0 +1,27 @@
+; Engine configuration file.
+; 星渊远征 · Godot 4.2 MVP
+config_version=5
+
+[application]
+
+config/name="星渊远征"
+config/description="单飞船放置挂机 · 本地存档 MVP"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.2", "GL Compatibility")
+
+[autoload]
+
+Game="*res://scripts/core/game.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false

@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.2.2"
+  GODOT_RELEASE: "stable"
+
+jobs:
+  test-and-regression:
+    name: 测试 · 数值回归 · 埋点冒烟
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: 缓存 Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.godot-bin
+          key: godot-${{ env.GODOT_VERSION }}-${{ env.GODOT_RELEASE }}-linux-x86_64
+
+      - name: 安装 Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p .godot-bin
+          cd .godot-bin
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-${GODOT_RELEASE}/Godot_v${GODOT_VERSION}-${GODOT_RELEASE}_linux.x86_64.zip"
+          unzip -o godot.zip
+          rm -f godot.zip
+          mv Godot_v*_linux.x86_64 godot
+          chmod +x godot
+
+      - name: 运行无头测试 + 数值回归 + 埋点冒烟
+        env:
+          GODOT: ${{ github.workspace }}/.godot-bin/godot
+          RUN_UPLOAD_SMOKE: "1"
+        run: bash game/tools/ci.sh
+
+      - name: 归档数值回归报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-report
+          path: game/tools/regression_report.csv
+          retention-days: 30

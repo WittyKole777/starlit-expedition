@@ -1,0 +1,15 @@
+{
+  "table_version": 1,
+  "bosses": [
+    {"boss_id":"BOSS_Z1_GATEKEEPER","name":"星门哨卫","base_cp":405,"tags":["BOSS","SHIELDED"],"hp_mult_bp":30000,"resistances":{"KINETIC":-2000},
+     "drop":{"module_id":"MOD_KINETIC_CANNON","quality":"BLUE"},"text":"哨卫护盾厚重，动能武器反而更有效。"},
+    {"boss_id":"BOSS_Z2_RAIDER_MOTHERSHIP","name":"掠夺者母舰","base_cp":2462,"tags":["BOSS","ARMORED"],"hp_mult_bp":40000,"resistances":{"MISSILE":-2000,"ENERGY":1500},
+     "drop":{"module_id":"MOD_STANDARD_SHIELD_MK2","quality":"BLUE"},"text":"母舰装甲坚固，导弹可穿透薄弱层。"},
+    {"boss_id":"BOSS_Z3_DEEP_WATCHER","name":"深空监察者","base_cp":14962,"tags":["BOSS","FAST","SHIELDED"],"hp_mult_bp":45000,"resistances":{"KINETIC":1500,"ENERGY":-3000},
+     "drop":{"module_id":"MOD_AI_CORE","quality":"PURPLE"},"text":"监察者高速机动，能量武器可熔穿其护盾。"},
+    {"boss_id":"BOSS_Z4_VOID_ANNIHILATOR","name":"幽暗歼灭舰","base_cp":90963,"tags":["BOSS","ARMORED","ELITE"],"hp_mult_bp":50000,"resistances":{"MISSILE":-3000},
+     "drop":{"module_id":"MOD_MISSILE_RACK_MK2","quality":"PURPLE"},"text":"歼灭舰重甲覆盖，导弹是最优解。"},
+    {"boss_id":"BOSS_Z5_BOUND_OVERLORD","name":"边界主宰","base_cp":553057,"tags":["BOSS","FAST","SHIELDED","ELITE"],"hp_mult_bp":60000,"resistances":{"KINETIC":1000,"ENERGY":1000,"MISSILE":-2500},
+     "drop":{"module_id":"MOD_AI_CORE_MK2","quality":"ORANGE"},"text":"主宰兼具速度与护盾，只有导弹能有效破防。"}
+  ]
+}

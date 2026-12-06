@@ -1,0 +1,70 @@
+{
+  "table_version": 1,
+  "zones": [
+    {
+      "zone_id": "Z1", "name": "近地轨道带", "scope": "MVP", "sort_order": 1,
+      "base_alloy_per_min": 50, "base_energy_per_min": 20, "base_data_per_min": 5,
+      "enemy_strength": 90, "recommended_cp": 100,
+      "unlock_boss_zone": null, "unlock_costs": {"data": 0, "energy": 0}, "jump_energy_cost": 0,
+      "offline_efficiency_bp": 6500, "offline_cap_hours": 12,
+      "nodes": [
+        {"node_id": "Z1N1", "name": "轨道残骸带", "index": 1, "recommended_cp": 100, "enemy_strength": 90,  "output_multiplier_bp": 10000, "is_boss": false, "boss_id": "", "scan_energy_cost": 0,  "scan_requires": ""},
+        {"node_id": "Z1N2", "name": "废弃矿脉",   "index": 2, "recommended_cp": 150, "enemy_strength": 135, "output_multiplier_bp": 11500, "is_boss": false, "boss_id": "", "scan_energy_cost": 5,  "scan_requires": "Z1N1"},
+        {"node_id": "Z1N3", "name": "哨卫巡逻区", "index": 3, "recommended_cp": 225, "enemy_strength": 203, "output_multiplier_bp": 13000, "is_boss": false, "boss_id": "", "scan_energy_cost": 8,  "scan_requires": "Z1N2"},
+        {"node_id": "Z1N4", "name": "星门哨卫",   "index": 4, "recommended_cp": 405, "enemy_strength": 365, "output_multiplier_bp": 14500, "is_boss": true,  "boss_id": "BOSS_Z1_GATEKEEPER", "scan_energy_cost": 12, "scan_requires": "Z1N3"}
+      ]
+    },
+    {
+      "zone_id": "Z2", "name": "小行星带", "scope": "MVP", "sort_order": 2,
+      "base_alloy_per_min": 150, "base_energy_per_min": 60, "base_data_per_min": 15,
+      "enemy_strength": 547, "recommended_cp": 608,
+      "unlock_boss_zone": "Z1", "unlock_costs": {"data": 50, "energy": 90}, "jump_energy_cost": 90,
+      "offline_efficiency_bp": 6500, "offline_cap_hours": 12,
+      "nodes": [
+        {"node_id": "Z2N1", "name": "碎石带边缘", "index": 1, "recommended_cp": 608,  "enemy_strength": 547,  "output_multiplier_bp": 10000, "is_boss": false, "boss_id": "", "scan_energy_cost": 0,  "scan_requires": ""},
+        {"node_id": "Z2N2", "name": "富矿核心",   "index": 2, "recommended_cp": 912,  "enemy_strength": 821,  "output_multiplier_bp": 11500, "is_boss": false, "boss_id": "", "scan_energy_cost": 12, "scan_requires": "Z2N1"},
+        {"node_id": "Z2N3", "name": "掠夺者营地", "index": 3, "recommended_cp": 1368, "enemy_strength": 1231, "output_multiplier_bp": 13000, "is_boss": false, "boss_id": "", "scan_energy_cost": 18, "scan_requires": "Z2N2"},
+        {"node_id": "Z2N4", "name": "掠夺者母舰", "index": 4, "recommended_cp": 2462, "enemy_strength": 2216, "output_multiplier_bp": 14500, "is_boss": true,  "boss_id": "BOSS_Z2_RAIDER_MOTHERSHIP", "scan_energy_cost": 25, "scan_requires": "Z2N3"}
+      ]
+    },
+    {
+      "zone_id": "Z3", "name": "深空外缘", "scope": "MVP", "sort_order": 3,
+      "base_alloy_per_min": 400, "base_energy_per_min": 160, "base_data_per_min": 40,
+      "enemy_strength": 3325, "recommended_cp": 3694,
+      "unlock_boss_zone": "Z2", "unlock_costs": {"data": 160, "energy": 162}, "jump_energy_cost": 162,
+      "offline_efficiency_bp": 6500, "offline_cap_hours": 12,
+      "nodes": [
+        {"node_id": "Z3N1", "name": "外缘静默区", "index": 1, "recommended_cp": 3694,  "enemy_strength": 3325,  "output_multiplier_bp": 10000, "is_boss": false, "boss_id": "", "scan_energy_cost": 0,  "scan_requires": ""},
+        {"node_id": "Z3N2", "name": "深空信标",   "index": 2, "recommended_cp": 5541,  "enemy_strength": 4987,  "output_multiplier_bp": 11500, "is_boss": false, "boss_id": "", "scan_energy_cost": 20, "scan_requires": "Z3N1"},
+        {"node_id": "Z3N3", "name": "监察前哨",   "index": 3, "recommended_cp": 8312,  "enemy_strength": 7481,  "output_multiplier_bp": 13000, "is_boss": false, "boss_id": "", "scan_energy_cost": 30, "scan_requires": "Z3N2"},
+        {"node_id": "Z3N4", "name": "深空监察者", "index": 4, "recommended_cp": 14962, "enemy_strength": 13466, "output_multiplier_bp": 14500, "is_boss": true,  "boss_id": "BOSS_Z3_DEEP_WATCHER", "scan_energy_cost": 40, "scan_requires": "Z3N3"}
+      ]
+    },
+    {
+      "zone_id": "Z4", "name": "幽暗星渊", "scope": "EXTENSION", "sort_order": 4,
+      "base_alloy_per_min": 900, "base_energy_per_min": 360, "base_data_per_min": 90,
+      "enemy_strength": 20214, "recommended_cp": 22460,
+      "unlock_boss_zone": "Z3", "unlock_costs": {"data": 500, "energy": 292}, "jump_energy_cost": 292,
+      "offline_efficiency_bp": 6800, "offline_cap_hours": 12,
+      "nodes": [
+        {"node_id": "Z4N1", "name": "星渊入口", "index": 1, "recommended_cp": 22460, "enemy_strength": 20214, "output_multiplier_bp": 10000, "is_boss": false, "boss_id": "", "scan_energy_cost": 0,  "scan_requires": ""},
+        {"node_id": "Z4N2", "name": "幽暗矿带", "index": 2, "recommended_cp": 33690, "enemy_strength": 30321, "output_multiplier_bp": 11500, "is_boss": false, "boss_id": "", "scan_energy_cost": 30, "scan_requires": "Z4N1"},
+        {"node_id": "Z4N3", "name": "湮灭残骸", "index": 3, "recommended_cp": 50535, "enemy_strength": 45482, "output_multiplier_bp": 13000, "is_boss": false, "boss_id": "", "scan_energy_cost": 45, "scan_requires": "Z4N2"},
+        {"node_id": "Z4N4", "name": "幽暗歼灭舰", "index": 4, "recommended_cp": 90963, "enemy_strength": 81867, "output_multiplier_bp": 14500, "is_boss": true, "boss_id": "BOSS_Z4_VOID_ANNIHILATOR", "scan_energy_cost": 60, "scan_requires": "Z4N3"}
+      ]
+    },
+    {
+      "zone_id": "Z5", "name": "湮灭边界", "scope": "EXTENSION", "sort_order": 5,
+      "base_alloy_per_min": 2250, "base_energy_per_min": 900, "base_data_per_min": 225,
+      "enemy_strength": 122901, "recommended_cp": 136557,
+      "unlock_boss_zone": "Z4", "unlock_costs": {"data": 1500, "energy": 525}, "jump_energy_cost": 525,
+      "offline_efficiency_bp": 7000, "offline_cap_hours": 12,
+      "nodes": [
+        {"node_id": "Z5N1", "name": "边界前哨", "index": 1, "recommended_cp": 136557, "enemy_strength": 122901, "output_multiplier_bp": 10000, "is_boss": false, "boss_id": "", "scan_energy_cost": 0,  "scan_requires": ""},
+        {"node_id": "Z5N2", "name": "湮灭风暴", "index": 2, "recommended_cp": 204836, "enemy_strength": 184352, "output_multiplier_bp": 11500, "is_boss": false, "boss_id": "", "scan_energy_cost": 45, "scan_requires": "Z5N1"},
+        {"node_id": "Z5N3", "name": "主宰领域", "index": 3, "recommended_cp": 307254, "enemy_strength": 276529, "output_multiplier_bp": 13000, "is_boss": false, "boss_id": "", "scan_energy_cost": 65, "scan_requires": "Z5N2"},
+        {"node_id": "Z5N4", "name": "边界主宰", "index": 4, "recommended_cp": 553057, "enemy_strength": 497751, "output_multiplier_bp": 14500, "is_boss": true, "boss_id": "BOSS_Z5_BOUND_OVERLORD", "scan_energy_cost": 90, "scan_requires": "Z5N3"}
+      ]
+    }
+  ]
+}

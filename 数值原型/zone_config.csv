@@ -1,0 +1,6 @@
+﻿zone_id,zone_name,scope,base_alloy_per_min,base_energy_per_min,base_data_per_min,enemy_strength,recommended_cp,unlock_condition,offline_efficiency,offline_cap_hours,entry_module_level
+Z1,近地轨道带,MVP,50,20,5,90,100,START,0.65,12,1
+Z2,小行星带,MVP,150,60,15,547,608,Z1_BOSS;DATA:50;ENERGY:90,0.65,12,5
+Z3,深空外缘,MVP,400,160,40,3325,3694,Z2_BOSS;DATA:160;ENERGY:162,0.65,12,9
+Z4,幽暗星渊,EXTENSION,900,360,90,20214,22460,Z3_BOSS;DATA:500;ENERGY:292,0.68,12,13
+Z5,湮灭边界,EXTENSION,2250,900,225,122901,136557,Z4_BOSS;DATA:1500;ENERGY:525,0.7,12,17

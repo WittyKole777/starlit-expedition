@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "online_mult_bp": 11500,
+  "thresholds": { "value_drift_pct": 0.5 },
+  "scenarios": [
+    { "key": "online_8h", "hours": 8, "online": true, "cap": false, "min_upgrades": 2 },
+    { "key": "offline_8h", "hours": 8, "online": false, "cap": false, "min_upgrades": 1 },
+    { "key": "offline_24h", "hours": 24, "online": false, "cap": true, "min_upgrades": 2 }
+  ],
+  "golden": {
+    "Z1": {
+      "online_8h": { "alloy": 27600, "energy": 11040, "data": 2760, "upgrades": 2 },
+      "offline_8h": { "alloy": 15600, "energy": 6240, "data": 1560, "upgrades": 1 },
+      "offline_24h": { "alloy": 23400, "energy": 9360, "data": 2340, "upgrades": 2 }
+    },
+    "Z2": {
+      "online_8h": { "alloy": 82800, "energy": 33120, "data": 8280, "upgrades": 5 },
+      "offline_8h": { "alloy": 46800, "energy": 18720, "data": 4680, "upgrades": 3 },
+      "offline_24h": { "alloy": 70200, "energy": 28080, "data": 7020, "upgrades": 4 }
+    },
+    "Z3": {
+      "online_8h": { "alloy": 220800, "energy": 88320, "data": 22080, "upgrades": 8 },
+      "offline_8h": { "alloy": 124800, "energy": 49920, "data": 12480, "upgrades": 6 },
+      "offline_24h": { "alloy": 187200, "energy": 74880, "data": 18720, "upgrades": 7 }
+    },
+    "Z4": {
+      "online_8h": { "alloy": 496800, "energy": 198720, "data": 49680, "upgrades": 11 },
+      "offline_8h": { "alloy": 293760, "energy": 117504, "data": 29376, "upgrades": 9 },
+      "offline_24h": { "alloy": 440640, "energy": 176256, "data": 44064, "upgrades": 11 }
+    },
+    "Z5": {
+      "online_8h": { "alloy": 1242000, "energy": 496800, "data": 124200, "upgrades": 15 },
+      "offline_8h": { "alloy": 756000, "energy": 302400, "data": 75600, "upgrades": 13 },
+      "offline_24h": { "alloy": 1134000, "energy": 453600, "data": 113400, "upgrades": 15 }
+    }
+  }
+}

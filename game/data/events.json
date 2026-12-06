@@ -1,0 +1,53 @@
+{
+  "table_version": 1,
+  "events": [
+    {
+      "event_id": "EVT_DEEP_SIGNAL_WRECK", "name": "高价值残骸", "weight": 40,
+      "is_initial": true, "enemy_strength_mult_bp": 9000,
+      "desc": "巨型残骸中仍有货舱与完好改装件，风险较低。",
+      "options": [
+        {"option_id": "OPT_BATTLE", "label": "迎战（敌强 ×0.90）", "action_type": "BATTLE", "success_rate_bp": 10000, "cost": {},
+         "on_success": {"alloy": 3500, "data": 250, "module_tier": "GREEN_PLUS", "module_count": 1, "text": "击溃残骸守卫，回收货舱与改装件。"},
+         "on_fail": {"alloy": 700, "text": "守卫火力过猛，只抢到少量外围物资。"}},
+        {"option_id": "OPT_BYPASS", "label": "绕行（安全保底）", "action_type": "BYPASS", "success_rate_bp": 10000, "cost": {},
+         "on_success": {"alloy": 1200, "energy": 150, "text": "绕开残骸，拆取外围物资。"},
+         "on_fail": {"alloy": 1200, "energy": 150, "text": "绕行完成。"}},
+        {"option_id": "OPT_LANDER", "label": "派遣登陆器（能源 80，85%）", "action_type": "LANDER", "success_rate_bp": 8500, "cost": {"energy": 80},
+         "on_success": {"alloy": 5000, "data": 100, "module_tier": "GREEN_PLUS", "module_count": 1, "text": "登陆器成功回收残骸核心。"},
+         "on_fail": {"alloy": 600, "text": "触发残骸陷阱，登陆器只带回少量合金。"}}
+      ]
+    },
+    {
+      "event_id": "EVT_DEEP_SIGNAL_ELITE", "name": "精英敌舰", "weight": 35,
+      "is_initial": false, "enemy_strength_mult_bp": 12000,
+      "desc": "截获高阶敌舰信号，可正面试探或跟踪收割。",
+      "options": [
+        {"option_id": "OPT_BATTLE", "label": "迎战（敌强 ×1.20）", "action_type": "BATTLE", "success_rate_bp": 10000, "cost": {},
+         "on_success": {"alloy": 4000, "data": 300, "module_tier": "BLUE_PLUS", "module_count": 1, "text": "击毁精英敌舰，回收高品质模块。"},
+         "on_fail": {"alloy": 800, "text": "敌舰火力压制，仅取得少量战利品。"}},
+        {"option_id": "OPT_BYPASS", "label": "绕行（安全保底）", "action_type": "BYPASS", "success_rate_bp": 10000, "cost": {},
+         "on_success": {"alloy": 1000, "energy": 200, "text": "放弃交战，安全撤离。"},
+         "on_fail": {"alloy": 1000, "energy": 200, "text": "绕行完成。"}},
+        {"option_id": "OPT_LANDER", "label": "派遣登陆器（能源 100，75%）", "action_type": "LANDER", "success_rate_bp": 7500, "cost": {"energy": 100},
+         "on_success": {"alloy": 3000, "data": 200, "module_tier": "GREEN_PLUS", "module_count": 1, "text": "登陆器潜入敌舰，取回改装件。"},
+         "on_fail": {"alloy": 500, "text": "登陆器被发现，紧急撤离只带回合金。"}}
+      ]
+    },
+    {
+      "event_id": "EVT_DEEP_SIGNAL_ANOMALY", "name": "危险异常点", "weight": 25,
+      "is_initial": false, "enemy_strength_mult_bp": 13500,
+      "desc": "异常信号蕴含稀有数据，但可能反噬探测设备。",
+      "options": [
+        {"option_id": "OPT_BATTLE", "label": "迎战（敌强 ×1.35）", "action_type": "BATTLE", "success_rate_bp": 10000, "cost": {},
+         "on_success": {"alloy": 2500, "data": 600, "module_tier": "BLUE_PLUS", "module_count": 1, "text": "压制异常体，取得大量数据。"},
+         "on_fail": {"alloy": 500, "data": 80, "text": "异常体反噬，勉强记录部分数据。"}},
+        {"option_id": "OPT_BYPASS", "label": "绕行（远程记录）", "action_type": "BYPASS", "success_rate_bp": 10000, "cost": {},
+         "on_success": {"data": 150, "energy": 100, "text": "远程记录异常波动，安全离开。"},
+         "on_fail": {"data": 150, "energy": 100, "text": "绕行完成。"}},
+        {"option_id": "OPT_LANDER", "label": "派遣登陆器（能源 120，65%）", "action_type": "LANDER", "success_rate_bp": 6500, "cost": {"energy": 120},
+         "on_success": {"alloy": 1500, "data": 900, "module_tier": "PURPLE_PLUS", "module_count": 1, "text": "登陆器深入异常核心，带回高阶模块。"},
+         "on_fail": {"data": 100, "text": "登陆器信号中断，仅回传少量数据。"}}
+      ]
+    }
+  ]
+}
