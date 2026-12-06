@@ -86,8 +86,8 @@ func _test_config() -> void:
 
 func _test_costs() -> void:
 	var c: Dictionary = cfg.cost_of(2)
-	_check(int(c["alloy"]) == 10000 and int(c["energy"]) == 4000 and int(c["data"]) == 1000,
-		"Lv2 成本 10000/4000/1000", str(c))
+	_check(int(c["alloy"]) == 9200 and int(c["energy"]) == 3680 and int(c["data"]) == 920,
+		"Lv2 成本 9200/3680/920", str(c))
 
 
 func _test_offline_8h() -> void:

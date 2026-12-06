@@ -13,7 +13,7 @@ REPORT_FILE = ROOT / "数值原型报告.md"
 RESOURCES = ("alloy", "energy", "data")
 ONLINE_MULT = 1.15
 COST_BASE = {"alloy": 8000, "energy": 3200, "data": 800}
-COST_GROWTH = 1.25
+COST_GROWTH = 1.15
 MODULE_SHARE = 0.20
 INITIAL_CP_COVERAGE = 0.90
 
@@ -60,7 +60,7 @@ def default_costs():
             "cumulative_alloy": cumulative["alloy"],
             "cumulative_energy": cumulative["energy"],
             "cumulative_data": cumulative["data"],
-            "cp_multiplier": round(1 + 0.25 * (level - 1), 2),
+            "cp_multiplier": round(1 + 0.6 * (level - 1), 2),
             "power_multiplier": round(1 + 0.1 * (level - 1), 2),
         })
     return rows
@@ -325,7 +325,7 @@ python3 simulate.py
     ["from_level / to_level", "改装起始/目标等级"],
     ["alloy_cost / energy_cost / data_cost", "本次升级三资源消耗"],
     ["cumulative_alloy / cumulative_energy / cumulative_data", "从 Lv1 累计到该级的总消耗"],
-    ["cp_multiplier", "模块主属性倍率：1 + 0.25 × (Lv - 1)"],
+    ["cp_multiplier", "模块主属性倍率：1 + 0.60 × (Lv - 1)"],
     ["power_multiplier", "模块功耗倍率：1 + 0.10 × (Lv - 1)"],
 ])}
 
@@ -338,7 +338,7 @@ python3 simulate.py
 {md_table(["星区", "产出环比", "入口单次成本环比", "推荐战力环比", "相对Z1产出"], slope_rows)}
 
 - 星区产出倍率为 `1 / 3 / 8 / 18 / 45`，相邻斜率为 `3.00 / 2.67 / 2.25 / 2.50`。
-- 入口等级每次提高 4 级，成本曲线底数为 1.25，因此单次成本理论环比为 `1.25^4 = 2.441`。
+- 入口等级每次提高 4 级，成本曲线底数为 1.15，因此单次成本理论环比为 `1.15^4 = 1.749`。
 - 产出斜率保持在成本斜率附近，避免高星区“更富却更点不起升级”。
 
 ## 6. 改装成本曲线（Lv1–20）

@@ -14,24 +14,24 @@
       "offline_24h": { "alloy": 23400, "energy": 9360, "data": 2340, "upgrades": 2 }
     },
     "Z2": {
-      "online_8h": { "alloy": 82800, "energy": 33120, "data": 8280, "upgrades": 5 },
-      "offline_8h": { "alloy": 46800, "energy": 18720, "data": 4680, "upgrades": 3 },
-      "offline_24h": { "alloy": 70200, "energy": 28080, "data": 7020, "upgrades": 4 }
+      "online_8h": { "alloy": 82800, "energy": 33120, "data": 8280, "upgrades": 6 },
+      "offline_8h": { "alloy": 46800, "energy": 18720, "data": 4680, "upgrades": 4 },
+      "offline_24h": { "alloy": 70200, "energy": 28080, "data": 7020, "upgrades": 5 }
     },
     "Z3": {
-      "online_8h": { "alloy": 220800, "energy": 88320, "data": 22080, "upgrades": 8 },
-      "offline_8h": { "alloy": 124800, "energy": 49920, "data": 12480, "upgrades": 6 },
-      "offline_24h": { "alloy": 187200, "energy": 74880, "data": 18720, "upgrades": 7 }
+      "online_8h": { "alloy": 220800, "energy": 88320, "data": 22080, "upgrades": 10 },
+      "offline_8h": { "alloy": 124800, "energy": 49920, "data": 12480, "upgrades": 7 },
+      "offline_24h": { "alloy": 187200, "energy": 74880, "data": 18720, "upgrades": 10 }
     },
     "Z4": {
-      "online_8h": { "alloy": 496800, "energy": 198720, "data": 49680, "upgrades": 11 },
-      "offline_8h": { "alloy": 293760, "energy": 117504, "data": 29376, "upgrades": 9 },
-      "offline_24h": { "alloy": 440640, "energy": 176256, "data": 44064, "upgrades": 11 }
+      "online_8h": { "alloy": 496800, "energy": 198720, "data": 49680, "upgrades": 15 },
+      "offline_8h": { "alloy": 293760, "energy": 117504, "data": 29376, "upgrades": 12 },
+      "offline_24h": { "alloy": 440640, "energy": 176256, "data": 44064, "upgrades": 15 }
     },
     "Z5": {
-      "online_8h": { "alloy": 1242000, "energy": 496800, "data": 124200, "upgrades": 15 },
-      "offline_8h": { "alloy": 756000, "energy": 302400, "data": 75600, "upgrades": 13 },
-      "offline_24h": { "alloy": 1134000, "energy": 453600, "data": 113400, "upgrades": 15 }
+      "online_8h": { "alloy": 1242000, "energy": 496800, "data": 124200, "upgrades": 19 },
+      "offline_8h": { "alloy": 756000, "energy": 302400, "data": 75600, "upgrades": 18 },
+      "offline_24h": { "alloy": 1134000, "energy": 453600, "data": 113400, "upgrades": 19 }
     }
   }
 }

@@ -12,7 +12,8 @@ func _q_bp(inst: Dictionary) -> int:
 
 
 func _lv_bp(inst: Dictionary) -> int:
-	return 10000 + 2500 * (int(inst.get("level", 1)) - 1)
+	# 每级 +60% 基础属性（原 +25%）：原曲线下战力线性过缓，推到 Z1 Boss 需 20+ 天。
+	return 10000 + 6000 * (int(inst.get("level", 1)) - 1)
 
 
 func _pow_bp(inst: Dictionary) -> int:

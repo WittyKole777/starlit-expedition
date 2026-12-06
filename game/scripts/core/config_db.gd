@@ -74,15 +74,16 @@ func _read_json(path: String) -> Dictionary:
 	return parsed
 
 
-## 与 module_upgrade_cost.csv 同口径：base 8000/3200/800，增长 1.25。
+## 与 module_upgrade_cost.csv 同口径：base 8000/3200/800，增长 1.15。
+## 增长系数由 1.25 下调到 1.15：原曲线下纯离线推进到 Z1 Boss 约需 40 天，与 MVP 节奏目标不符。
 func _gen_costs() -> void:
 	for lv in range(1, 21):
-		var stat_bp := 10000 + 2500 * (lv - 1)
+		var stat_bp := 10000 + 6000 * (lv - 1)
 		var pow_bp := 10000 + 1000 * (lv - 1)
 		if lv == 1:
 			costs[1] = {"alloy": 0, "energy": 0, "data": 0, "stat_bp": stat_bp, "power_bp": pow_bp}
 			continue
-		var k := pow(1.25, float(lv - 1))
+		var k := pow(1.15, float(lv - 1))
 		costs[lv] = {
 			"alloy": int(ceil(8000.0 * k)),
 			"energy": int(ceil(3200.0 * k)),
@@ -161,6 +162,6 @@ func self_check() -> Array:
 				boss_nodes += 1
 		if boss_nodes != 1:
 			errors.append("%s Boss 节点数 != 1" % z["zone_id"])
-	if int(costs[2]["alloy"]) != 10000 or int(costs[2]["data"]) != 1000:
+	if int(costs[2]["alloy"]) != 9200 or int(costs[2]["data"]) != 920:
 		errors.append("Lv2 成本与原型不一致")
 	return errors

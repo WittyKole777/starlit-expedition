@@ -15,8 +15,8 @@ RES = ("alloy", "energy", "data")
 
 
 def upgrade_cost(level: int):
-    """与 config_db._gen_costs 同口径：8000/3200/800 × 1.25^(lv-1)。"""
-    k = 1.25 ** (level - 1)
+    """与 config_db._gen_costs 同口径：8000/3200/800 × 1.15^(lv-1)。"""
+    k = 1.15 ** (level - 1)
     return (math.ceil(8000 * k), math.ceil(3200 * k), math.ceil(800 * k))
 
 
